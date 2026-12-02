@@ -1,5 +1,5 @@
 // Moon's Dueño — guarda la pantalla de inicio para que abra rápido; los datos siempre vienen en vivo.
-var CACHE = 'moons-dueno-v1';
+var CACHE = 'moons-dueno-v2';
 var BASE = ['./', 'index.html', 'manifest.json', 'icon-192.png'];
 
 self.addEventListener('install', function (e) {
