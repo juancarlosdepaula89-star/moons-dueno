@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moon's Dueño</title>
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#061a45">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,15 +13,15 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #070d1a; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #061a45; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
   /* En iPhone la barra de la hora es transparente: el panel empieza debajo y detrás queda nuestro azul */
-  #app { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #070d1a; display: none; }
+  #app { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #061a45; display: none; }
   .pan { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
-         background: radial-gradient(circle at 50% 25%, #1a3d80, #0b1730 45%, #070d1a 80%); color: #fff; text-align: center; transition: opacity .4s; z-index: 2; box-sizing: border-box; }
-  .pan img { width: 112px; height: 112px; border-radius: 50%; border: 3px solid #c9a646; background: #fff; object-fit: contain; box-shadow: 0 0 0 6px rgba(201,166,70,.15), 0 14px 30px rgba(0,0,0,.5); }
-  .pan b { margin-top: 18px; font-size: 21px; letter-spacing: 2px; }
-  .pan small { margin-top: 5px; color: #c9a646; font-size: 11px; letter-spacing: 3px; font-weight: 700; }
-  .pan i { margin-top: 26px; width: 34px; height: 34px; border: 3px solid rgba(255,255,255,.15); border-top-color: #c9a646; border-radius: 50%; animation: g .9s linear infinite; }
+         background: radial-gradient(circle at 50% 40%,#0b4fd1 0,#08307e 30%,#061a45 62%,#030a1c 100%); color: #fff; text-align: center; transition: opacity .4s; z-index: 2; box-sizing: border-box; }
+  .pan img { width: 120px; height: 120px; border-radius: 28px; filter: drop-shadow(0 10px 30px rgba(30,160,255,.65)); animation: splp 1.8s ease-in-out infinite; }
+  .pan b { margin-top: 18px; font-family: Georgia, serif; font-size: 26px; font-weight: 700; }
+  .pan small { margin-top: 6px; color: #7fd3ff; font-size: 10px; letter-spacing: 4px; font-weight: 700; }
+  .pan i { display: block; margin-top: 26px; width: 130px; height: 3px; border-radius: 3px; background: linear-gradient(90deg,transparent,#3ab7ff,transparent); background-size: 200% 100%; animation: spll 1.2s linear infinite; }
   .pan p { margin: 0; font-size: 13px; color: #9fb0d0; line-height: 1.5; max-width: 340px; }
   #msg { position: absolute; bottom: 34px; padding: 0 20px; }
   #cfg { display: none; }
@@ -31,19 +31,21 @@
   #cfg button { margin-top: 12px; width: 100%; max-width: 340px; padding: 14px; border: 0; border-radius: 13px; background: #c9a646; color: #0b1730; font-weight: 800; font-size: 15px; }
   #err { color: #ff8a8a; font-weight: 700; min-height: 18px; margin-top: 10px !important; }
   @keyframes g { to { transform: rotate(360deg); } }
+  @keyframes splp { 50% { transform: scale(1.05); } }
+  @keyframes spll { to { background-position: -200% 0; } }
 </style>
 </head>
 <body>
 <div class="pan" id="splash">
-  <img src="icon-192.png" alt="Moon's Store">
-  <b>MOON'S STORE</b>
-  <small>PANEL DEL DUEÑO</small>
+  <img src="https://lh3.googleusercontent.com/d/1q6OfPpGKdQcWOndwAmxjyFXjD6gROUdu=s256" alt="">
+  <b>Moon&#39;s Store</b>
+  <small>PORTAL DEL DUEÑO</small>
   <i></i>
   <p id="msg"></p>
 </div>
 <div class="pan" id="cfg">
-  <img src="icon-192.png" alt="Moon's Store">
-  <b>MOON'S DUEÑO</b>
+  <img src="https://lh3.googleusercontent.com/d/1q6OfPpGKdQcWOndwAmxjyFXjD6gROUdu=s256" alt="">
+  <b>Moon&#39;s Store</b>
   <small>CONFIGURACIÓN INICIAL</small>
   <p>Pega aquí tu <strong>enlace privado</strong>. Lo creas en el panel: <strong>☰ Más → 🔗 Portales → 🔑 Crear enlace</strong>. Solo se pide una vez en este teléfono.</p>
   <input id="lk" placeholder="Pega el enlace aquí" autocomplete="off">
@@ -55,6 +57,7 @@
   var PUB = 'https://script.google.com/macros/s/AKfycbyfpBSHvoDoy1Sf_tutNDzCzI78mQ1Vo-ixWRFUbLguP6TnR5c5RNVdPTNwVKZdYfGd/exec';
   var KEY = 'moonsDuenoK';
   function $(i) { return document.getElementById(i); }
+  window.addEventListener('message', function (e) { var h = ''; try { h = new URL(e.origin).hostname; } catch (x) {} if (!/\.googleusercontent\.com$/.test(h)) return; if (e.data && e.data.moonsReady) $('splash').style.display = 'none'; });
   function leer() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function grabar(k) { try { localStorage.setItem(KEY, k); } catch (e) {} }
   function extraer(t) { var m = String(t || '').match(/[?#&]k=([A-Za-z0-9]{20,80})/) || String(t || '').trim().match(/^([A-Za-z0-9]{20,80})$/); return m ? m[1] : ''; }
